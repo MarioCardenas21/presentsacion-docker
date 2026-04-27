@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docker explicado para jovenes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>Docker en simple</span>
+      </div>
+      <div class="counter">
+        <span id="currentSlide">1</span>/<span id="totalSlides">22</span>
+      </div>
+    </header>
+
+    <section class="slide active intro" data-title="Inicio">
+      <div class="slide-copy">
+        <p class="eyebrow">Presentacion educativa</p>
+        <h1>Docker: aplicaciones en contenedores</h1>
+        <p class="lead">Una forma practica de empaquetar una app con todo lo que necesita para funcionar igual en cualquier computadora.</p>
+      </div>
+      <div class="hero-visual" aria-label="Ilustracion de contenedores de software">
+        <div class="cloud">App</div>
+        <div class="ship">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <div class="waves"></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Objetivo">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Ruta de aprendizaje</p>
+        <h2>Que aprenderemos hoy</h2>
+        <div class="cards four">
+          <article>
+            <span class="icon">1</span>
+            <h3>Que problema resuelve</h3>
+            <p>Por que una app puede funcionar en una computadora y fallar en otra.</p>
+          </article>
+          <article>
+            <span class="icon">2</span>
+            <h3>Que es un contenedor</h3>
+            <p>La idea central sin palabras complicadas.</p>
+          </article>
+          <article>
+            <span class="icon">3</span>
+            <h3>Como se usa</h3>
+            <p>Imagenes, comandos, puertos, volumenes y Compose.</p>
+          </article>
+          <article>
+            <span class="icon">4</span>
+            <h3>Cuando conviene</h3>
+            <p>Casos reales, beneficios, limites y buenas practicas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Problema">
+      <div class="slide-copy">
+        <p class="eyebrow">Antes de Docker</p>
+        <h2>El problema: "en mi maquina si funciona"</h2>
+        <p>Una aplicacion puede fallar porque cada computadora tiene versiones distintas de lenguaje, librerias, sistema operativo o configuracion.</p>
+      </div>
+      <div class="comparison">
+        <article>
+          <h3>Computadora A</h3>
+          <ul>
+            <li>Node 18</li>
+            <li>Base de datos instalada</li>
+            <li>Variables correctas</li>
+          </ul>
+        </article>
+        <article class="warning">
+          <h3>Computadora B</h3>
+          <ul>
+            <li>Node 20</li>
+            <li>Falta una libreria</li>
+            <li>Puerto ocupado</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Ambiente">
+      <div class="slide-copy">
+        <p class="eyebrow">Palabra importante</p>
+        <h2>Que significa "ambiente"</h2>
+        <p>El ambiente es todo lo que rodea a una app para que pueda vivir: lenguaje, librerias, archivos, variables, puertos y servicios externos.</p>
+      </div>
+      <div class="vocab-grid">
+        <div><strong>Lenguaje</strong><span>Node, Python, Java</span></div>
+        <div><strong>Librerias</strong><span>Codigo que la app necesita</span></div>
+        <div><strong>Variables</strong><span>Datos de configuracion</span></div>
+        <div><strong>Servicios</strong><span>Base de datos, cache, API</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Definicion">
+      <div class="slide-copy">
+        <p class="eyebrow">Idea central</p>
+        <h2>Docker crea contenedores</h2>
+        <p>Un contenedor es como una lonchera tecnica: guarda la aplicacion, sus dependencias y la configuracion minima para ejecutarse de forma predecible.</p>
+      </div>
+      <div class="container-diagram">
+        <div class="app-box">Tu app</div>
+        <div class="layer">Librerias</div>
+        <div class="layer">Configuracion</div>
+        <div class="layer">Sistema base</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="No es magia">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Aterrizando la idea</p>
+        <h2>Docker no reemplaza saber programar</h2>
+        <div class="split-list">
+          <article>
+            <h3>Docker si ayuda a...</h3>
+            <ul>
+              <li>Preparar ambientes repetibles.</li>
+              <li>Ejecutar servicios sin instalar todo a mano.</li>
+              <li>Compartir proyectos con menos instrucciones.</li>
+              <li>Acercarse a como se trabaja en servidores reales.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Docker no hace...</h3>
+            <ul>
+              <li>Corregir codigo mal escrito.</li>
+              <li>Disenar la base de datos por ti.</li>
+              <li>Volver segura una app automaticamente.</li>
+              <li>Eliminar la necesidad de aprender comandos.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Analogias">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Analogia</p>
+        <h2>Piensa en Docker como una caja de receta</h2>
+        <div class="cards">
+          <article>
+            <span class="icon">1</span>
+            <h3>Receta</h3>
+            <p>El Dockerfile explica como preparar el ambiente.</p>
+          </article>
+          <article>
+            <span class="icon">2</span>
+            <h3>Ingredientes</h3>
+            <p>Incluye versiones, paquetes y comandos necesarios.</p>
+          </article>
+          <article>
+            <span class="icon">3</span>
+            <h3>Plato listo</h3>
+            <p>La imagen se puede compartir y ejecutar muchas veces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="VM">
+      <div class="slide-copy">
+        <p class="eyebrow">Comparacion util</p>
+        <h2>Contenedor vs maquina virtual</h2>
+        <p>Una maquina virtual simula una computadora completa. Un contenedor comparte parte del sistema y se enfoca en ejecutar una app aislada.</p>
+      </div>
+      <div class="compare-table">
+        <div class="row head"><span></span><span>Contenedor</span><span>Maquina virtual</span></div>
+        <div class="row"><span>Peso</span><span>Mas ligero</span><span>Mas pesado</span></div>
+        <div class="row"><span>Inicio</span><span>Segundos</span><span>Minutos</span></div>
+        <div class="row"><span>Uso</span><span>Apps y servicios</span><span>Sistemas completos</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Imagenes">
+      <div class="slide-copy">
+        <p class="eyebrow">Conceptos clave</p>
+        <h2>Imagen vs contenedor</h2>
+        <p>Una imagen es el molde. Un contenedor es una ejecucion real de ese molde.</p>
+      </div>
+      <div class="flow">
+        <div class="node">Dockerfile</div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="node image">Imagen</div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="node running">Contenedor</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Ciclo">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Flujo de trabajo</p>
+        <h2>El ciclo basico con Docker</h2>
+        <div class="timeline">
+          <div><strong>1. Escribes</strong><span>Codigo de tu aplicacion.</span></div>
+          <div><strong>2. Defines</strong><span>Un Dockerfile con instrucciones.</span></div>
+          <div><strong>3. Construyes</strong><span>Una imagen con docker build.</span></div>
+          <div><strong>4. Ejecutas</strong><span>Un contenedor con docker run.</span></div>
+          <div><strong>5. Compartes</strong><span>La imagen o el proyecto.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Comandos">
+      <div class="slide-copy">
+        <p class="eyebrow">Primeros comandos</p>
+        <h2>Comandos que veras mucho</h2>
+        <p>Docker se controla desde la terminal. Estos comandos son una buena base para empezar.</p>
+      </div>
+      <div class="terminal">
+        <p><span>$</span> docker build -t mi-app .</p>
+        <p><span>$</span> docker run -p 3000:3000 mi-app</p>
+        <p><span>$</span> docker ps</p>
+        <p><span>$</span> docker stop contenedor_id</p>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Leer comandos">
+      <div class="slide-copy">
+        <p class="eyebrow">Sin miedo a la terminal</p>
+        <h2>Como leer docker run</h2>
+        <p>Los comandos parecen raros al inicio. Lo importante es dividirlos por partes y entender que aporta cada una.</p>
+      </div>
+      <div class="command-map">
+        <code>docker run -p 3000:3000 --name clase mi-app</code>
+        <div><strong>docker run</strong><span>Crea y arranca un contenedor.</span></div>
+        <div><strong>-p 3000:3000</strong><span>Conecta el puerto de tu compu con el del contenedor.</span></div>
+        <div><strong>--name clase</strong><span>Le pone un nombre facil de recordar.</span></div>
+        <div><strong>mi-app</strong><span>La imagen que quieres ejecutar.</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Ejemplo">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Ejemplo simple</p>
+        <h2>Un Dockerfile pequeno</h2>
+        <pre class="code"><code>FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+CMD ["npm", "start"]</code></pre>
+        <p class="note">Esto dice: usa Node, prepara una carpeta, instala dependencias, copia la app y arranca el proyecto.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Puertos">
+      <div class="slide-copy">
+        <p class="eyebrow">Internet local</p>
+        <h2>Que son los puertos</h2>
+        <p>Un puerto es como una puerta numerada. Si tu app web vive dentro del contenedor, debes abrir una puerta para verla desde el navegador.</p>
+      </div>
+      <div class="port-visual">
+        <div class="computer">Tu navegador<br><strong>localhost:3000</strong></div>
+        <div class="cable"></div>
+        <div class="container-door">Contenedor<br><strong>puerto 3000</strong></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Volumenes">
+      <div class="slide-copy">
+        <p class="eyebrow">Datos importantes</p>
+        <h2>Que pasa con los archivos y datos</h2>
+        <p>Si borras un contenedor, sus cambios internos pueden perderse. Los volumenes sirven para guardar datos fuera del contenedor.</p>
+      </div>
+      <div class="storage">
+        <div class="container-door">Contenedor</div>
+        <div class="cable"></div>
+        <div class="disk">Volumen<br><strong>datos guardados</strong></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Compose">
+      <div class="slide-copy">
+        <p class="eyebrow">Varios servicios</p>
+        <h2>Docker Compose organiza proyectos</h2>
+        <p>Cuando un proyecto necesita app, base de datos y cache, Compose permite describir todo en un archivo y levantarlo con un comando.</p>
+      </div>
+      <div class="service-stack">
+        <div>Frontend</div>
+        <div>Backend</div>
+        <div>Base de datos</div>
+        <div>Cache</div>
+        <strong>docker compose up</strong>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Usos">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Para que sirve</p>
+        <h2>Docker se usa en proyectos reales</h2>
+        <div class="cards two">
+          <article>
+            <h3>Aprender y practicar</h3>
+            <p>Instalar bases de datos o servicios sin llenar tu computadora de programas.</p>
+          </article>
+          <article>
+            <h3>Trabajo en equipo</h3>
+            <p>Todos usan el mismo ambiente y reducen errores por configuracion.</p>
+          </article>
+          <article>
+            <h3>Despliegue</h3>
+            <p>La app puede viajar de desarrollo a servidores con menos sorpresas.</p>
+          </article>
+          <article>
+            <h3>Microservicios</h3>
+            <p>Cada parte de un sistema puede vivir en su propio contenedor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Errores">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Problemas normales</p>
+        <h2>Errores comunes al empezar</h2>
+        <div class="cards two">
+          <article>
+            <h3>El puerto ya esta ocupado</h3>
+            <p>Otra app usa ese numero. Cambia el puerto externo, por ejemplo 3001:3000.</p>
+          </article>
+          <article>
+            <h3>El contenedor se cierra</h3>
+            <p>La app fallo o termino su tarea. Revisa logs con docker logs.</p>
+          </article>
+          <article>
+            <h3>No encuentra archivos</h3>
+            <p>Puede faltar COPY, WORKDIR o una ruta correcta dentro del Dockerfile.</p>
+          </article>
+          <article>
+            <h3>La imagen pesa mucho</h3>
+            <p>Usa imagenes base ligeras y evita copiar archivos innecesarios.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Buenas practicas">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Habitos profesionales</p>
+        <h2>Buenas practicas para principiantes</h2>
+        <div class="checklist">
+          <p><strong>Usa versiones claras:</strong> mejor node:20-alpine que latest.</p>
+          <p><strong>No guardes contrasenas:</strong> usa variables de entorno.</p>
+          <p><strong>Agrega .dockerignore:</strong> evita copiar node_modules, logs o archivos temporales.</p>
+          <p><strong>Lee los logs:</strong> muchas respuestas estan en docker logs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Actividad">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Actividad para clase</p>
+        <h2>Ejercicio guiado de 10 minutos</h2>
+        <div class="activity">
+          <div><span>Paso 1</span><p>Explica con tus palabras que problema resuelve Docker.</p></div>
+          <div><span>Paso 2</span><p>Dibuja una imagen y un contenedor como molde y ejecucion.</p></div>
+          <div><span>Paso 3</span><p>Lee un Dockerfile y marca que hace cada linea.</p></div>
+          <div><span>Paso 4</span><p>En pareja, inventen un caso donde Docker evitaria errores.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide quiz" data-title="Quiz">
+      <div class="slide-copy">
+        <p class="eyebrow">Comprueba la idea</p>
+        <h2>Pregunta rapida</h2>
+        <p>Si una imagen es el molde, entonces un contenedor es...</p>
+      </div>
+      <div class="quiz-box">
+        <button data-correct="false">Un editor de codigo</button>
+        <button data-correct="true">Una app ejecutandose desde ese molde</button>
+        <button data-correct="false">Una pagina web de Docker</button>
+        <p id="quizResult" class="quiz-result"></p>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Cierre">
+      <div class="slide-copy wide">
+        <p class="eyebrow">Resumen</p>
+        <h2>Lo importante para recordar</h2>
+        <div class="summary">
+          <p><strong>Docker</strong> empaqueta aplicaciones.</p>
+          <p><strong>Imagen</strong> es la plantilla lista para compartir.</p>
+          <p><strong>Contenedor</strong> es la imagen en ejecucion.</p>
+          <p><strong>Dockerfile</strong> describe como construir la imagen.</p>
+          <p><strong>Puerto</strong> permite entrar a una app dentro del contenedor.</p>
+          <p><strong>Volumen</strong> guarda datos aunque borres el contenedor.</p>
+          <p><strong>Compose</strong> coordina varios servicios juntos.</p>
+          <p><strong>Beneficio</strong> principal: ambientes consistentes.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Controles de presentacion">
+    <button id="prevBtn" type="button" aria-label="Diapositiva anterior">&lsaquo;</button>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <button id="nextBtn" type="button" aria-label="Diapositiva siguiente">&rsaquo;</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
